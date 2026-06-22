@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+<h:head>
+    <title>Registro de Producto Farmacéutico</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 30px;
+        }
+
+        .contenedor {
+            width: 450px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            color: #2e7d32;
+            text-align: center;
+        }
+
+        .campo {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input {
+            padding: 8px;
+            border: 1px solid #b0b0b0;
+            border-radius: 5px;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .mensaje {
+            display: block;
+            color: green;
+            font-weight: bold;
+            margin-top: 15px;
+            white-space: pre-line;
+            background-color: #e8f5e9;
+            border: 1px solid #81c784;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .boton {
+            width: 100%;
+            background-color: #2e7d32;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .boton:hover {
+            background-color: #1b5e20;
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <div class="contenedor">
+        <h2>Registro de Producto Farmacéutico</h2>
+
+        <h:form id="formProducto">
+
+            <div class="campo">
+                <h:outputLabel for="nombre" value="Nombre del producto:" />
+                <h:inputText id="nombre"
+                             value="#{productoBean.nombre}"
+                             required="true"
+                             requiredMessage="El nombre del producto es obligatorio.">
+                    <f:validateLength minimum="3" maximum="40" />
+                </h:inputText>
+                <h:message for="nombre" styleClass="error" />
+            </div>
+
+            <div class="campo">
+                <h:outputLabel for="stock" value="Stock disponible:" />
+                <h:inputText id="stock"
+                             value="#{productoBean.stock}"
+                             required="true"
+                             requiredMessage="El stock es obligatorio.">
+                    <f:validateLongRange minimum="1" maximum="500" />
+                </h:inputText>
+                <h:message for="stock" styleClass="error" />
+            </div>
+
+            <div class="campo">
+                <h:outputLabel for="precio" value="Precio:" />
+                <h:inputText id="precio"
+                             value="#{productoBean.precio}"
+                             required="true"
+                             requiredMessage="El precio es obligatorio.">
+                    <f:validateDoubleRange minimum="0.10" maximum="999.99" />
+                </h:inputText>
+                <h:message for="precio" styleClass="error" />
+            </div>
+
+            <h:commandButton value="Registrar producto"
+                             action="#{productoBean.registrar}"
+                             styleClass="boton">
+                <f:ajax execute="@form" render="@form panelResultado" />
+            </h:commandButton>
+
+            <h:panelGroup id="panelResultado" layout="block">
+                <h:outputText value="#{productoBean.mensaje}"
+                              rendered="#{not empty productoBean.mensaje}"
+                              styleClass="mensaje" />
+            </h:panelGroup>
+
+        </h:form>
+    </div>
+</h:body>
+</html>
